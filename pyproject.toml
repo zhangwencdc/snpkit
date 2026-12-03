@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snpkit"
+version = "0.1.0"
+description = "Portable toolkit for core-genome SNP analysis: shared-SNP discovery, coverage plotting, SNP typing across strains, and position-specific read extraction."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "SNPkit" }]
+keywords = ["snp", "bcf", "bam", "pileup", "coverage", "genomics", "anthrax", "bacillus"]
+dependencies = [
+    "pysam>=0.19",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.0"]
+test = ["pytest"]
+
+[project.scripts]
+snpkit = "snpkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zhangwencdc/snpkit"
+Repository = "https://github.com/zhangwencdc/snpkit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+snpkit = ["py.typed"]
